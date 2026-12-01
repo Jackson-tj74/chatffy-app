@@ -27,12 +27,12 @@ static signup = async(req,res)=>{
     }      
      
 
-    const hashPassword = bcrypt.hashSync(password,10)
+    const hashedPassword = bcrypt.hashSync(password,10)
 
     const newUser = new User({
         username,
         email,
-        password:hashPassword
+        password:hashedPassword
     });
     
         
@@ -60,6 +60,37 @@ static signup = async(req,res)=>{
    
 }
 
+static login = async(req,res)=>{
+    try{
+    const {email,password}=req.body
+    if(!email || !password){
+        return res.status(400).json({message:"All field are required"})
+    }
+    const user = await User.findOne({email})
+    if(!user){
+        return res.status(404).json({message:"User are not found"})
+    }
+
+    const isMatch = bcrypt.compareSync(password,User.password)
+    if(!isMatch){
+        return res.status(401).json({message:"Invalid email or password"})
+    }
+    generateToken(user._id,res)
+    
+    return res.status(200).json(user)
+
+    }catch(error){
+        return res.status(500).json({message:"Internal server error"})
+    }
+    
+}
+
+static logout =(_,res)=>{
+    res.cookie("jwt","",{
+        maxAge:0,
+    })
+  return res.status(200).json({message:"User logout successfully"})
+}
 }
 
 export default controllers
