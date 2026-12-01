@@ -3,6 +3,7 @@ import bcrypt from "bcrypt"
 import sendWelcomeEmail  from "../emails/emailHandlers.js"
 import User from "../models/user.model.js"
 import generateToken from "../utils/generate.util.js"
+import cloudinary from "../config/cloudnary.js"
 
 class controllers{
 
@@ -86,10 +87,26 @@ static login = async(req,res)=>{
 }
 
 static logout =(_,res)=>{
-    res.cookie("jwt","",{
+    res.cookies("jwt","",{
         maxAge:0,
     })
   return res.status(200).json({message:"User logout successfully"})
+}
+
+static updateProfile = async(req,res)=>{
+    try {
+        const {profilePic}=req.body
+        if(!profilePic)return res.status(400).json({message:"user profile picture is not found"})
+         
+         const userId = req.user._id
+         const uploadResponse = await cloudinary.uploader.upload(profilePic)
+         const updateUser = await User.findById(userId,{profilePic:uploadResponse},{new:true})
+
+         return res.status(200).json({message:"User profile updated sucessfully",updateUser})
+            
+    } catch (error) {
+        
+    }
 }
 }
 

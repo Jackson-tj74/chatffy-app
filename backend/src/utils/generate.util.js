@@ -10,9 +10,9 @@ const  generateToken = (userId,res) =>{
             throw new error("Secret is not found")
         }
         
-        const Token = jwt.sign({userId},ENV.SECRET_KEY,{expiresIn:"7d"})
+        const token = jwt.sign({userId},ENV.SECRET_KEY,{expiresIn:"7d"})
 
-        res.cookie("jwt",Token,{
+        res.cookies("jwt",token,{
             maxAge: 7 * 24 * 60 * 60 * 1000,
               httpOnly: true,
               sameSite: "strict",

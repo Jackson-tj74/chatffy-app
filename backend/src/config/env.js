@@ -11,6 +11,9 @@ const ENV ={
     FROM_NAME: process.env.FROM_NAME,
     clientURL: process.env.CLIENTURL,
     NODE_ENV: process.env.NODE_ENV,
+    CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME,
+    CLOUDINARY_SECRET_KEY: process.env.CLOUDINARY_SECRET_KEY,
+    CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY
 }
 
 export default ENV
