@@ -100,11 +100,13 @@ static updateProfile = async(req,res)=>{
          
          const userId = req.user._id
          const uploadResponse = await cloudinary.uploader.upload(profilePic)
-         const updateUser = await User.findById(userId,{profilePic:uploadResponse},{new:true})
+         const updateUser = await User.findByIdAndUpdate(userId,{profilePic:uploadResponse.secure_url},{new:true})
 
          return res.status(200).json({message:"User profile updated sucessfully",updateUser})
             
     } catch (error) {
+      console.log("Error in update user profile",error)
+      return res.status(500).json({message:"Internal server error"})
         
     }
 }
