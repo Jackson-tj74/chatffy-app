@@ -15,7 +15,7 @@ const ENV ={
     CLOUDINARY_SECRET_KEY: process.env.CLOUDINARY_SECRET_KEY,
     CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,
     ARCJET_KEY: process.env.ARCJET_KEY,
-    ARCJET_ENV: process.env.ARCJET_KEY
+    ARCJET_ENV: process.env.ARCJET_ENV
 }
 
 export default ENV
