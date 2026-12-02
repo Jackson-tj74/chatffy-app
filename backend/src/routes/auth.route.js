@@ -6,7 +6,7 @@ import { arcjectProtection } from "../middlewares/arcjet.middleware.js";
 const authRouter = express.Router();
 
 authRouter.post("/signup",controllers.signup)
-authRouter.post("/login",controllers.login)
+authRouter.post("/login",arcjectProtection,controllers.login)
 authRouter.post("/logout",controllers.logout)
 authRouter.put("/update-profile",protectedRoute,controllers.updateProfile)
 authRouter.get("/get",arcjectProtection)

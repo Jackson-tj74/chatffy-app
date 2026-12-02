@@ -2,7 +2,7 @@ import arcjet, { detectBot, shield, slidingWindow } from "@arcjet/node"
 import ENV from "./env.js"
 
 const aj = arcjet({
-    arcject: ENV.ARCJET_KEY,
+    key: ENV.ARCJET_KEY,
 
     rules:[
         shield({mode:"LIVE"}),
@@ -15,7 +15,7 @@ const aj = arcjet({
 
         slidingWindow({
            mode:"LIVE",
-           max: 100,
+           max: 1,
            interval: 60,
         })
     ],
