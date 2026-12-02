@@ -2,6 +2,7 @@
 import jwt from "jsonwebtoken"
 import ENV from "../config/env.js"
 
+
 const  generateToken = (userId,res) =>{
    
     const SECRET_KEY = ENV.SECRET_KEY
@@ -12,7 +13,7 @@ const  generateToken = (userId,res) =>{
         
         const token = jwt.sign({userId},ENV.SECRET_KEY,{expiresIn:"7d"})
 
-        res.cookies("jwt",token,{
+        res.cookie("jwt",token,{
             maxAge: 7 * 24 * 60 * 60 * 1000,
               httpOnly: true,
               sameSite: "strict",

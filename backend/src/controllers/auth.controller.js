@@ -72,27 +72,36 @@ static login = async(req,res)=>{
         return res.status(404).json({message:"User are not found"})
     }
 
-    const isMatch = bcrypt.compareSync(password,User.password)
+    const isMatch = bcrypt.compareSync(password,user.password)
+    generateToken(user._id,res)
     if(!isMatch){
         return res.status(401).json({message:"Invalid email or password"})
     }
-    generateToken(user._id,res)
+     generateToken(user._id,res)
     
-    return res.status(200).json(user)
+    return res.status(200).json({message:"user founded successfully",user})
 
     }catch(error){
+        console.log(error)
         return res.status(500).json({message:"Internal server error"})
     }
     
 }
 
 static logout =(_,res)=>{
-    res.cookies("jwt","",{
+    try {
+            res.cookie("jwt","",{
         maxAge:0,
     })
   return res.status(200).json({message:"User logout successfully"})
-}
 
+
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message:"Internal server error",error})
+        
+    }
+}
 static updateProfile = async(req,res)=>{
     try {
         const {profilePic}=req.body
