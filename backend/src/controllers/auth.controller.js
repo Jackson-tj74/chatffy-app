@@ -5,7 +5,7 @@ import User from "../models/user.model.js"
 import generateToken from "../utils/generate.util.js"
 import cloudinary from "../config/cloudnary.js"
 
-class controllers{
+class authControllers{
 
 static signup = async(req,res)=>{
  
@@ -121,4 +121,4 @@ static updateProfile = async(req,res)=>{
 }
 }
 
-export default controllers
+export default authControllers
