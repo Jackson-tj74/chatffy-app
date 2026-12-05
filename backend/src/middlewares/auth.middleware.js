@@ -21,8 +21,8 @@ const protectedRoute =async(req,res,next)=>{
         req.user = user
         next()
     } catch (error) {
-        console.log("Error in protectedRoute middleware",error)
-        return res.status(500).json({message:"Internal server error"})
+        
+        return res.status(500).json({message:"Internal server error",error})
     }
 }
 export default protectedRoute

@@ -1,3 +1,4 @@
+import cloudinary from "../config/cloudnary.js";
 import Message from "../models/message.model.js";
 import User from "../models/user.model.js";
 
@@ -18,7 +19,7 @@ class messageControllers{
     }
 }
 
-static geAllMessages =async(req,res)=>{
+static geAllMessagesById =async(req,res)=>{
   
   try {
     
@@ -34,11 +35,63 @@ static geAllMessages =async(req,res)=>{
 
     return res.status(200).json(getMessages)
   } catch (error) {
-     console.log(error)
-     return res.status(500).json({message:"Internal severver error"})
+   
+     return res.status(500).json({message:"Internal severver error",error})
   }
 }
 
+static sendMessage = async (req,res)=>{
+  try {
+    
+    const{text,image} = req.body
+
+    const senderId = req.user._id
+    const {id:receiverId} = req.params
+
+    let imageUrl;
+
+    if(imageUrl){
+      const uploadResponse = cloudinary.uploader.upload(image)
+      imageUrl: uploadResponse.secure_url
+    }
+    const message = new Message({
+      senderId,
+      receiverId,
+      text,
+      image:imageUrl
+  })
+
+   await message.save()
+
+   return res.status(200).json(message)
+  } catch (error) {
+    return res.status(500).json({message:"Internal server error",error})
+  }
+
+}
+
+static getChatPatterns = async(req,res)=>{
+    try {
+        
+        const loggedInUser = req.user._id
+        
+
+        const message = await Message.find({
+            $or:[{senderId:loggedInUser,receiverId:loggedInUser}]
+        })
+        const chatPatternIds = [ ...new set( message.map(
+          (msg)=>msg.senderId === loggedInUser ?
+           msg.receiverId : msg.receiverId )
+        )
+      ];
+
+        const chatPatterns = await Message.find({_id:{$in:chatPatternIds}})
+
+        return res.status(200).json(chatPatterns)
+    } catch (error) {
+        return res.status(500).json({message:"Internal server error",error})
+    }
+}
 }
 
 export default messageControllers
