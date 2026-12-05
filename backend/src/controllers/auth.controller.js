@@ -45,7 +45,7 @@ static signup = async(req,res)=>{
             await sendWelcomeEmail(saveUser.email,saveUser.username,ENV.clientURL)
             
         } catch (error) {
-            console.log(error)
+            
             return res.status(500).json({message:"Failed to send wellcome email",error})
         }
         
@@ -54,7 +54,7 @@ static signup = async(req,res)=>{
 
 
     } catch (error) {
-         console.log(error)
+         
         return res.status(500).json({message:"Internal server error",error})
         
     }
@@ -82,8 +82,8 @@ static login = async(req,res)=>{
     return res.status(200).json({message:"user founded successfully",user})
 
     }catch(error){
-        console.log(error)
-        return res.status(500).json({message:"Internal server error"})
+        
+        return res.status(500).json({message:"Internal server error",error})
     }
     
 }
@@ -97,7 +97,7 @@ static logout =(_,res)=>{
 
 
     } catch (error) {
-        console.log(error)
+        
         return res.status(500).json({message:"Internal server error",error})
         
     }
@@ -114,8 +114,8 @@ static updateProfile = async(req,res)=>{
          return res.status(200).json({message:"User profile updated sucessfully",updateUser})
             
     } catch (error) {
-      console.log("Error in update user profile",error)
-      return res.status(500).json({message:"Internal server error"})
+      
+      return res.status(500).json({message:"Internal server error",error})
         
     }
 }

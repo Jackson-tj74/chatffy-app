@@ -15,7 +15,7 @@ const connectDB = async ()=>{
         })
        
     } catch (error) {
-        console.log("Internal server error",error)
+        return res.status(500).json(("Internal server error",error))
     }
 }
 
