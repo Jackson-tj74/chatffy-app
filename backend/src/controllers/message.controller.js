@@ -48,22 +48,27 @@ static sendMessage = async (req,res)=>{
     const senderId = req.user._id
     const {id:receiverId} = req.params
 
+   
+    if(receiverId.toString() === senderId.toString()){
+      return res.status(400).json({message:"You are sending message to the same user "})
+    }
     let imageUrl;
+
 
     if(imageUrl){
       const uploadResponse = cloudinary.uploader.upload(image)
       imageUrl: uploadResponse.secure_url
     }
-    const message = new Message({
+
+    const message = await Message.create({
       senderId,
       receiverId,
       text,
       image:imageUrl
   })
 
-   await message.save()
-
-   return res.status(200).json(message)
+   return res.status(200).json({message:"message are created sucessfully",message})
+  
   } catch (error) {
     return res.status(500).json({message:"Internal server error",error})
   }
